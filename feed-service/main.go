@@ -34,7 +34,6 @@ func main() {
 
 	postgresUrl := fmt.Sprintf("postgres://%s:%s@localhost:5432/%s?sslmode=disable", cfg.PostgresUser, cfg.PostgresPass, cfg.PostgresDB)
 	fmt.Printf("🐘 Postgres Address: %s\n", postgresUrl)
-	fmt.Printf("📡 NATS URL: %s\n", cfg.NatsURL)
 
 	// 1. Configurar el repositorio de Postgres
 	repo, err := database.NewPostgresRepository(postgresUrl)
@@ -44,15 +43,16 @@ func main() {
 	repository.SetRepository(repo)
 
 	// 2. Configurar el Event Store de NATS
+	fmt.Printf("📡 NATS URL: %s\n", cfg.NatsURL)
 	n, err := events.NewNatsEventStore(cfg.NatsURL)
 	if err != nil {
 		log.Fatalf("❌ Failed to connect to NATS: %v", err)
 	}
 	events.SetEventStore(n)
 
-	// Asegurarse de cerrar las conexiones al finalizar
 	defer events.Close()
 
+	// 3. Iniciar el servidor HTTP
 	router := newRouter()
 	if err := http.ListenAndServe(":8080", router); err != nil {
 		log.Fatal("❌ Failed to start server: ", err)

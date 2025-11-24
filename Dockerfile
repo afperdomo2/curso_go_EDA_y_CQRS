@@ -22,6 +22,7 @@ RUN go mod download
 COPY database database
 COPY events events
 COPY feed-service feed-service
+COPY query-service query-service
 COPY models models
 COPY repository repository
 COPY search search

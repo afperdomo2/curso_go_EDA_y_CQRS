@@ -22,7 +22,28 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "8080"
+
+  query-service:
+    build:
+      context: ./query-service
+      dockerfile: Dockerfile
+    container_name: query_service
+    environment:
+      ELASTIC_URL: http://elasticsearch:9200
+      NATS_URL: nats://nats-server:4222
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: curso_go_db
+    depends_on:
+      nats-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    ports:
+      - "8090"
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.9.0
