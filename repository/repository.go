@@ -6,7 +6,7 @@ import (
 )
 
 type Repository interface {
-	Close()
+	Close() error
 	CreateFeed(ctx context.Context, feed *models.Feed) error
 	GetAllFeeds(ctx context.Context) ([]*models.Feed, error)
 }
