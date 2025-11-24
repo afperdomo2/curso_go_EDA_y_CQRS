@@ -4,7 +4,25 @@ services:
   nats-server:
     image: nats:2.12.1
     ports:
-      - 8222:8222
+      - 4222:4222
+
+  feed-service:
+    build:
+      context: ./feed-service
+      dockerfile: Dockerfile
+    container_name: feed_service
+    environment:
+      NATS_URL: nats://nats-server:4222
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: curso_go_db
+    depends_on:
+      nats-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.9.0
