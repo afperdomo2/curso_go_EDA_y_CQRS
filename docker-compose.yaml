@@ -43,7 +43,20 @@ services:
       elasticsearch:
         condition: service_healthy
     ports:
-      - "8090"
+      - "8081"
+
+  pusher-service:
+    build:
+      context: ./pusher-service
+      dockerfile: Dockerfile
+    container_name: pusher_service
+    environment:
+      NATS_URL: nats://nats-server:4222
+    depends_on:
+      nats-server:
+        condition: service_healthy
+    ports:
+      - "8082"
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.9.0
