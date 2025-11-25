@@ -1,0 +1,107 @@
+{
+  "info": {
+    "_postman_id": "curso-go-cqrs-collection",
+    "name": "Curso Go CQRS & EDA",
+    "description": "Colección de endpoints para la arquitectura CQRS en Go",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Feeds",
+      "item": [
+        {
+          "name": "Crear Feed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Nuevo Feed de Go\",\n    \"description\": \"Aprendiendo CQRS y Event Driven Architecture\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/feeds",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["feeds"]
+            },
+            "description": "Crea un nuevo feed. Redirige a feed-service."
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Feeds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/feeds",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["feeds"]
+            },
+            "description": "Obtiene todos los feeds. Redirige a query-service."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Feeds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/feeds/search?q=golang",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["feeds", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "golang",
+                  "description": "Término de búsqueda"
+                }
+              ]
+            },
+            "description": "Busca feeds por texto. Redirige a query-service."
+          },
+          "response": []
+        },
+        {
+          "name": "WebSocket Feeds",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Connection",
+                "value": "Upgrade",
+                "type": "text"
+              },
+              {
+                "key": "Upgrade",
+                "value": "websocket",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "ws://localhost:8080/feeds/ws",
+              "protocol": "ws",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["feeds", "ws"]
+            },
+            "description": "Conexión WebSocket para actualizaciones en tiempo real. Redirige a pusher-service."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

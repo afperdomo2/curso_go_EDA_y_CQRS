@@ -4,6 +4,8 @@ import (
 	"afperdomo2/go/cqrs/models"
 	"context"
 	"database/sql"
+
+	_ "github.com/lib/pq"
 )
 
 type PostgresRepository struct {

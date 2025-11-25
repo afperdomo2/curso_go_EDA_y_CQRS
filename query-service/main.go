@@ -14,9 +14,10 @@ import (
 )
 
 type Config struct {
+	PostgresHost string `envconfig:"POSTGRES_HOST" default:"localhost"`
 	PostgresDB   string `envconfig:"POSTGRES_DB" required:"true"`
 	PostgresUser string `envconfig:"POSTGRES_USER" required:"true"`
-	PostgresPass string `envconfig:"POSTGRES_PASS" required:"true"`
+	PostgresPass string `envconfig:"POSTGRES_PASSWORD" required:"true"`
 	NatsURL      string `envconfig:"NATS_URL" required:"true"`
 	ElasticURL   string `envconfig:"ELASTIC_URL" required:"true"`
 }
@@ -35,7 +36,7 @@ func main() {
 		log.Fatalf("Failed to parse environment variables: %v", err)
 	}
 
-	postgresUrl := fmt.Sprintf("postgres://%s:%s@localhost:5432/%s?sslmode=disable", cfg.PostgresUser, cfg.PostgresPass, cfg.PostgresDB)
+	postgresUrl := fmt.Sprintf("postgres://%s:%s@%s:5432/%s?sslmode=disable", cfg.PostgresUser, cfg.PostgresPass, cfg.PostgresHost, cfg.PostgresDB)
 	fmt.Printf("🐘 Postgres Address: %s\n", postgresUrl)
 
 	// 1. Configurar el repositorio de Postgres
