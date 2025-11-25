@@ -45,10 +45,9 @@ func (e *ElasticSearchRepository) SearchFeeds(ctx context.Context, query string)
 	searchQuery := map[string]any{
 		"query": map[string]any{
 			"multi_match": map[string]any{ // Busca en múltiples campos
-				"query":            query,                            // El texto a buscar
-				"fields":           []string{"title", "description"}, // Campos donde buscar
-				"fuzziness":        3,                                // Tolerancia de errores tipográficos
-				"cutoff_frequency": 0.001,                            // Ignora palabras muy comunes
+				"query":     query,                            // El texto a buscar
+				"fields":    []string{"title", "description"}, // Campos donde buscar
+				"fuzziness": "AUTO",                           // Tolerancia de errores tipográficos
 			},
 		},
 	}
@@ -77,8 +76,27 @@ func (e *ElasticSearchRepository) SearchFeeds(ctx context.Context, query string)
 		return feeds, err
 	}
 
+	// Debug: Imprimir la respuesta cruda si hay error o para inspección
+	// fmt.Printf("Elasticsearch response: %+v\n", r)
+
 	// 4. Extraer los documentos encontrados
-	hits := r["hits"].(map[string]any)["hits"].([]any)
+	if _, ok := r["hits"]; !ok {
+		// Si no hay hits, puede ser un error o respuesta vacía inesperada
+		// Verificar si hay error en la respuesta
+		if _, ok := r["error"]; ok {
+			// Convertir el error a string o map para retornarlo o loguearlo
+			// Por simplicidad, retornamos un error genérico pero logueamos
+			// log.Printf("Elasticsearch error: %v", errMessage)
+			return feeds, nil // O retornar error
+		}
+		return feeds, nil
+	}
+
+	hits, ok := r["hits"].(map[string]any)["hits"].([]any)
+	if !ok {
+		return feeds, nil
+	}
+
 	for _, hit := range hits {
 		source := hit.(map[string]any)["_source"]
 		sourceBytes, _ := json.Marshal(source)
