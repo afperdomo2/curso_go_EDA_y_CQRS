@@ -42,9 +42,9 @@ func main() {
 	go hub.Run()
 
 	// 2. Iniciar el servidor HTTP
-	fmt.Println("🚀 Pusher Service listening on :8082")
-	http.HandleFunc("/ws", hub.HandleWebSocket)
-	err = http.ListenAndServe(":8082", nil)
+	fmt.Println("🚀 Pusher Service listening on :8080")
+	http.HandleFunc("/feeds/ws", hub.HandleWebSocket)
+	err = http.ListenAndServe(":8080", nil)
 	if err != nil {
 		log.Fatalf("❌ Failed to start HTTP server: %v", err)
 	}
